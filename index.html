@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efficient Bin Packing - Approximation Algorithm</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:700px;
+    background:#ffffff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h1{
+    color:#ff5722;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#3f51b5;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    text-align:left;
+    font-weight:bold;
+    color:#444;
+    margin-top:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:2px solid #2196F3;
+    border-radius:10px;
+    font-size:16px;
+    margin-top:8px;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#4CAF50;
+    box-shadow:0 0 10px #4CAF50;
+    outline:none;
+}
+
+button{
+    margin-top:20px;
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+    color:white;
+    border:none;
+    padding:12px 30px;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:linear-gradient(45deg,#43a047,#2e7d32);
+}
+
+.result{
+    margin-top:25px;
+    background:#f1f8ff;
+    border-left:8px solid #2196F3;
+    padding:20px;
+    border-radius:10px;
+    text-align:left;
+    font-size:18px;
+}
+
+.bin{
+    background:#fff3cd;
+    border-left:6px solid #ffc107;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+}
+
+.footer{
+    margin-top:20px;
+    color:#777;
+    font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📦 Efficient Bin Packing</h1>
+<h2>Approximation Algorithm (First Fit Decreasing)</h2>
+
+<label>Bin Capacity</label>
+<input type="number" id="capacity" placeholder="Example: 10">
+
+<label>Item Sizes (comma separated)</label>
+<input type="text" id="items" placeholder="Example: 4,8,1,4,2,1">
+
+<button onclick="packItems()">Pack Items</button>
+
+<div class="result" id="output">
+<b>Result will appear here...</b>
+</div>
+
+<div class="footer">
+Design and Analysis of Algorithms Lab
+</div>
+
+</div>
+
+<script>
+
+function packItems(){
+
+    let capacity=parseInt(document.getElementById("capacity").value);
+
+    let items=document.getElementById("items").value
+        .split(",")
+        .map(Number)
+        .sort((a,b)=>b-a);
+
+    let bins=[];
+
+    for(let item of items){
+
+        let placed=false;
+
+        for(let bin of bins){
+
+            let used=bin.reduce((a,b)=>a+b,0);
+
+            if(used+item<=capacity){
+
+                bin.push(item);
+                placed=true;
+                break;
+
+            }
+        }
+
+        if(!placed){
+
+            bins.push([item]);
+
+        }
+
+    }
+
+    let html="<h3 style='color:green;'>✅ Packing Completed Successfully</h3>";
+
+    html+="<p><b>Total Bins Used :</b> <span style='color:red;font-size:22px;'>"+bins.length+"</span></p>";
+
+    for(let i=0;i<bins.length;i++){
+
+        let used=bins[i].reduce((a,b)=>a+b,0);
+
+        html+="<div class='bin'>";
+        html+="<b style='color:#d84315;'>Bin "+(i+1)+"</b><br>";
+        html+="Items : <span style='color:#1565c0;'>"+bins[i].join(", ")+"</span><br>";
+        html+="Used Capacity : <span style='color:green;'>"+used+" / "+capacity+"</span>";
+        html+="</div>";
+
+    }
+
+    document.getElementById("output").innerHTML=html;
+
+}
+
+</script>
+
+</body>
+</html>
